@@ -66,15 +66,16 @@ class Request
         // if key not set and empty return all query data
         if (!isset($key) || empty($key)) {
             foreach ($_FILES as $key => $file) {
-                if (trim($file['name'] ?? "") == "")
-                    continue;
+                if (!is_array($file['name'] ?? ""))
+                    if (trim($file['name'] ?? "") == "")
+                        continue;
 
                 $this->query_data = array_merge($this->query_data, [$key => $file['name']]);
             }
             return $this->query_data;
         }
 
-        if (isset($this->query_data[$key]) && !empty($this->query_data[$key])) {
+        if (isset($this->query_data[$key]) && $this->query_data[$key] !== '') {
             return $this->clean_input($this->query_data[$key]);
         }
 

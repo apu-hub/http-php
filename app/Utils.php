@@ -47,7 +47,7 @@ class Utils
          echo "<br>";
          echo "<pre>";
          echo "<br>";
-         print_r($value);
+         var_dump($value);
          echo "</br>";
          echo "<br>";
       }
@@ -182,5 +182,68 @@ class Utils
       }
 
       return $text;
+   }
+
+   public static function backtrace()
+   {
+      echo "<pre>";
+      print_r(debug_backtrace());
+      echo "</pre>";
+      exit();
+   }
+
+   public static function get_key_value($list, $index, string $key = 'name', string $id = 'id')
+   {
+      foreach ($list as $element) {
+         if ($element[$id] == intval($index)) {
+            return $element[$key];
+         } else if ($element[$id] == $index) {
+            return $element[$key];
+         }
+      }
+      return "";
+   }
+
+   /**
+    *  Database Payload Maker
+    *  [ 'key' => 'value' ]
+    *
+    *  value = '' for optional
+    *
+    *  value = 'NA' or 0 for default
+    */
+   public static function make_payload(array $data, array $schema)
+   {
+      $out_array = [];
+      foreach ($schema as $key => $value) {
+         if (preg_match('/=/', $key)) {
+            // extract value key and data key 
+            $k = explode('=', $key);
+            $key = $k[0];
+
+            if (!isset($data[$k[1]])) {
+               if (!empty($value)) {
+                  $out_array = array_merge($out_array, [$key => $value]);
+                  continue;
+               }
+               continue;
+            }
+
+            $out_array = array_merge($out_array, [$key => $data[$k[1]]]);
+            continue;
+         }
+         // if unset or empty
+         if (!isset($data[$key])) {
+            if (!empty($value)) {
+               $out_array = array_merge($out_array, [$key => $value]);
+               continue;
+            }
+            continue;
+         }
+
+         // add value to array
+         $out_array = array_merge($out_array, [$key => $data[$key]]);
+      }
+      return $out_array;
    }
 }
