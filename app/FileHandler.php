@@ -18,21 +18,42 @@ class FileHandler
      * file_name => '$_FILES' key / "" to get all files 
      * 
      */
-    public function get_from_files($file_name = "")
+    public function get_from_files($file_name = "", $index = -1)
     {
         if ($file_name == "")
             return $_FILES;
 
-        if (!isset($_FILES[$file_name]["name"]) || trim($_FILES[$file_name]["name"]) == "")
+        if (!is_array($_FILES[$file_name])) {
             return false;
+        }
 
-        $this->file = new File([
-            "name" => $_FILES[$file_name]["name"],
-            "size" => $_FILES[$file_name]["size"],
-            "path" => $_FILES[$file_name]["tmp_name"],
-            "type" => $_FILES[$file_name]["type"],
-        ]);
-        return true;
+        if ($index > -1) {
+            if (count($_FILES[$file_name]["name"]) <= $index)
+                return false;
+
+            if (!isset($_FILES[$file_name]["name"][$index]) || trim($_FILES[$file_name]["name"][$index]) == "")
+                return false;
+
+            $this->file = new File([
+                "name" => $_FILES[$file_name]["name"][$index],
+                "size" => $_FILES[$file_name]["size"][$index],
+                "path" => $_FILES[$file_name]["tmp_name"][$index],
+                "type" => $_FILES[$file_name]["type"][$index],
+            ]);
+            return true;
+        } else {
+            if (!isset($_FILES[$file_name]["name"]) || trim($_FILES[$file_name]["name"]) == "")
+                return false;
+
+            $this->file = new File([
+                "name" => $_FILES[$file_name]["name"],
+                "size" => $_FILES[$file_name]["size"],
+                "path" => $_FILES[$file_name]["tmp_name"],
+                "type" => $_FILES[$file_name]["type"],
+            ]);
+            return true;
+        }
+        return false;
     }
 
     /**

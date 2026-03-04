@@ -140,7 +140,9 @@ class DB
         $this->table_query_data = array_merge($temp, $this->table_query_data);
 
         // add updated time stamp
-        $column_string .= ", `updated_at` = now() ";
+        $timestamp = date('Y-m-d H:i:s');
+        $column_string .= ", `updated_at` = '$timestamp' ";
+        // $column_string .= ", `updated_at` = now() ";
 
         $this->table_column = $column_string;
 
@@ -182,8 +184,10 @@ class DB
         $this->table_query_data = array_merge($temp, $this->table_query_data);
 
         // add created time stamp
+        $timestamp = date('Y-m-d H:i:s');
         $column_string .= ", `created_at` ";
-        $column_query .= ", now() ";
+        $column_query .= ", '$timestamp' ";
+        // $column_query .= ", now() ";
 
         $this->table_column = $column_string;
         $this->table_query = $column_query;
@@ -229,8 +233,36 @@ class DB
 
     public function whereLike(string $column, $value)
     {
+        if (trim($this->table_where) != "")
+            $this->table_where .= " AND ";
+
         $this->table_where .= " `" . $column . "` LIKE ?";
         array_push($this->table_query_data, $value);
+
+        return $this;
+    }
+
+    public function orWhereLike(string $column, $value)
+    {
+        $this->table_where .= " OR `" . $column . "` LIKE ?";
+        array_push($this->table_query_data, $value);
+
+        return $this;
+    }
+
+    public function whereRegexp(string $column, $value)
+    {
+        if (trim($this->table_where) != "")
+            $this->table_where .= " AND ";
+
+        $this->table_where .= " `" . $column . "` REGEXP $value";
+
+        return $this;
+    }
+
+    public function orWhereRegexp(string $column, $value)
+    {
+        $this->table_where .= " OR `" . $column . "` REGEXP $value";
 
         return $this;
     }

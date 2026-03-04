@@ -146,6 +146,7 @@ class HttpPhp
             } else {
                 $class_name = $handler[$i][0];
                 $method_name = $handler[$i][1];
+                $guard = $handler[$i][2] ?? "";
 
                 if (!class_exists($class_name))
                     throw new Exception("The class $class_name does not exist.");
@@ -155,7 +156,7 @@ class HttpPhp
                 if (!method_exists($class_name, $method_name))
                     throw new Exception("The class $class_name doesn't have method \"$method_name\".");
 
-                call_user_func(array(new $class_name(), $method_name), $response, $request);
+                call_user_func(array(new $class_name(), $method_name), $response, $request, $guard);
             }
         }
 
@@ -189,6 +190,7 @@ class HttpPhp
             } else {
                 $class_name = $handler[$i][0];
                 $method_name = $handler[$i][1];
+                $guard = $handler[$i][2] ?? "";
 
                 if (!class_exists($class_name))
                     throw new Exception("The class $class_name does not exist.");
@@ -198,7 +200,7 @@ class HttpPhp
                 if (!method_exists($class_name, $method_name))
                     throw new Exception("The class $class_name doesn't have method \"$method_name\".");
 
-                call_user_func(array(new $class_name(), $method_name), $response, $request);
+                call_user_func(array(new $class_name(), $method_name), $response, $request, $guard);
             }
         }
 
@@ -358,6 +360,7 @@ class HttpPhp
             } else {
                 $class_name = $handler[$i][0];
                 $method_name = $handler[$i][1];
+                $guard = $handler[$i][2] ?? "";
 
                 if (!class_exists($class_name))
                     throw new Exception("The class $class_name does not exist.");
@@ -366,8 +369,8 @@ class HttpPhp
                 // execute the handler class function
                 if (!method_exists($class_name, $method_name))
                     throw new Exception("The class $class_name doesn't have method \"$method_name\".");
-
-                call_user_func(array(new $class_name(), $method_name), $response, $request);
+                    
+                call_user_func(array(new $class_name(), $method_name), $response, $request, $guard);
             }
         }
 
