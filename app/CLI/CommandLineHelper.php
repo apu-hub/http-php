@@ -2,8 +2,6 @@
 
 namespace App\CLI;
 
-use Exception;
-
 class CommandLineHelper
 {
     protected $command = "";
@@ -19,7 +17,7 @@ class CommandLineHelper
 
     function getCommandAndOperation(string $v)
     {
-        // incase only command
+        // in-case only command
         if (!preg_match_all("/:/", $v)) {
             $this->command = $v;
             return;
@@ -72,7 +70,7 @@ class CommandLineHelper
 
         mkdir($feature_path);  // create feature directory
 
-        // fech templates file
+        // fetch templates file
         $template_files = scandir($template_path);
 
         for ($i = 2; $i < count($template_files); $i++) {

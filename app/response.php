@@ -57,7 +57,7 @@ class Response
             // .view.Gallery.php
             $file_name = $temp[1] . ".view." . $temp[0] . ".php";
             $file_path = join(DIRECTORY_SEPARATOR, [$feature_page, $temp[0], $file_name]);
-            // get absulute path
+            // get absolute path
             // check is file exists
             if (!file_exists($file_path)) {
                 $message = "View File " . basename($file_path) . " Not Found";

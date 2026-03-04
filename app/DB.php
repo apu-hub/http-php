@@ -50,7 +50,7 @@ class DB
         $DB_PASSWORD = $_ENV["DB_PASSWORD"] ?? "";
 
         try {
-            $db = new PDO("mysql:host=$DB_HOST;dbname=$DB_DATABASE", $DB_USERNAME, $DB_PASSWORD);
+            $db = new PDO("mysql:host=$DB_HOST;port=$DB_PORT;dbname=$DB_DATABASE", $DB_USERNAME, $DB_PASSWORD);
 
             $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
             $db->setAttribute(PDO::ATTR_EMULATE_PREPARES, false);
@@ -338,7 +338,6 @@ class DB
 
     public function run()
     {
-        // echo $this->table_operation;
         // make database connection
         switch ($this->table_operation) {
             case 'select':
@@ -371,10 +370,6 @@ class DB
             default:
                 throw new Exception("Invalid Table Operation");
         }
-        // Utils::dd($sql);
-        // Utils::dd($this->table_query_data);
-        // echo "============<br>";
-        // exit;
 
         // get Database info from ENV
         $DB_HOST = $_ENV["DB_HOST"] ?? "";
@@ -384,7 +379,7 @@ class DB
         $DB_PASSWORD = $_ENV["DB_PASSWORD"] ?? "";
 
         try {
-            $db = new PDO("mysql:host=$DB_HOST;dbname=$DB_DATABASE", $DB_USERNAME, $DB_PASSWORD);
+            $db = new PDO("mysql:host=$DB_HOST;port=$DB_PORT;dbname=$DB_DATABASE", $DB_USERNAME, $DB_PASSWORD);
 
             $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
             $db->setAttribute(PDO::ATTR_EMULATE_PREPARES, false);

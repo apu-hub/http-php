@@ -5,7 +5,7 @@ build and tested on PHP 7.4.12 .
 
 ## Quick Start
 
-download example with libary from [here](https://minhaskamal.github.io/DownGit/#/home?url=https://github.com/apu-hub/http-php/tree/main/examples).
+download example with library from [here](https://minhaskamal.github.io/DownGit/#/home?url=https://github.com/apu-hub/http-php/tree/main/examples).
 
 or
 
@@ -40,7 +40,7 @@ $app->get('/', function (Request $request, Response $response) {
 
 ## Routes
 
-Depending on the request method currentlly available class functions are:
+Depending on the request method currently available class functions are:
 
 get, post, put, delete, route.
 
@@ -63,7 +63,7 @@ $app->route('GET','/', function (Request $request, Response $response) {
 
 ## Router
 
-This function is usefull to create nested routes.
+This function is useful to create nested routes.
 
 ```php
 // $app->router('/path', function() {
@@ -143,7 +143,7 @@ $app->get('/', function (Request $request, Response $response) {
 ## Json
 
 ```php
-// jsson(); array as input
+// json(); array as input
 // json(); returns the body to client as json
 $app->get('/', function (Request $request, Response $response) {
     $body = ['key' => 'value'];

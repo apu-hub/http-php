@@ -55,9 +55,9 @@ class Utils
    public static function url(string $uri)
    {
       $Host_Name = $_ENV['APP_URL'] ?? "localhost";
-      $Host_Protocal = $_ENV['APP_PROTOCAL'] ?? "http";
+      $Host_Protocol = $_ENV['APP_PROTOCOL'] ?? "http";
 
-      $host_url = $Host_Protocal . "://" . $Host_Name;
+      $host_url = $Host_Protocol . "://" . $Host_Name;
 
       if (trim($host_url) == "")
          return $uri;
@@ -97,7 +97,6 @@ class Utils
    {
       $out_array = [];
       foreach ($schema as $key => $value) {
-         // echo "<br>", $key;
          $rules = explode('|', $value);
          // if unset & strict
          foreach ($rules as $rule) {
@@ -156,8 +155,6 @@ class Utils
       }
 
       return ['data' => $validation->getValidatedData()];
-      // return $validation->getValidData();
-      // return $validation->getInvalidData();
    }
 
    public static function slugify($text)

@@ -41,11 +41,7 @@ class HttpPhp
 
         // ! ### test ### ! \\
         if ($this->getConfig("test") != null) {
-            echo "\nApp Running Under Test Mode...\n\n";
             $this->setRequestData($this->getConfig("test"));
-            echo "================ test \n";
-            echo "url => ", $this->getRequestData("url"), "\n";
-            echo "uri => ", $this->getRequestData("uri"), "\n";
             return;
         }
 
@@ -74,7 +70,7 @@ class HttpPhp
     {
         $keys = array_keys($this->requestData);
 
-        // ! incase test
+        // ! in-case test
         if ($requestData != null) {
             for ($i = 0; $i < count($keys); $i++) {
                 if (isset($requestData[$keys[$i]])) {
@@ -378,7 +374,6 @@ class HttpPhp
         // remove group path
         $request_url = $this->getRequestData("url");
         $request_method = $this->getRequestData("method");
-        // $request_uri = "/" . Uri::cleaner(ltrim(Uri::cleaner($this->getRequestData("uri")), $path));
         $request_uri = "/" . Uri::cleaner(Uri::getGroupUri($this->getRequestData("uri"), $path));
         $previous_path = "/" . Uri::cleaner(Uri::cleaner($this->getConfig("previous_path") ?? "/") . "/" . Uri::cleaner($path));
         return new HttpPhp([

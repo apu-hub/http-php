@@ -51,15 +51,15 @@ class Mailer
     {
         $this->template = $value;
     }
-    public function setAttachments(string $value)
+    public function setAttachments(array $value)
     {
         $this->attachments = $value;
     }
 
     public function send(): bool
     {
-        // get detais from env
-        $Secure = $_ENV[$this->mailer_id . '_PROTOCAL'] ?? "";
+        // get details from env
+        $Secure = $_ENV[$this->mailer_id . '_PROTOCOL'] ?? "";
         $Port = $_ENV[$this->mailer_id . '_PORT'] ?? "";
         $Auth = $_ENV[$this->mailer_id . '_AUTH'] ?? "";
         $Host = $_ENV[$this->mailer_id . '_HOST'] ?? "";

@@ -1,27 +1,23 @@
 <?php
 
 namespace App;
-// define("wildcardParam",   '*'); // indicates a optional greedy parameter
-// define("paramStarterChar", ':'); // start character for a parameter with name
+
 class Uri
 {
     public static function cleaner(string $url): string
     {
-        // echo "\nUri cleaner =======\n";
-        // echo $url, " => ";
-        // remove uri querys
+        // remove uri queries
         $url = explode("?", trim($url));
         $url = current($url);
 
         // trim extra slash
         $url = ltrim($url, "/");
         $url = rtrim($url, "/");
-        // echo $url;
         return $url;
     }
     public static function getSegment(string $url): array
     {
-        // remove uri querys
+        // remove uri queries
         $url = explode("?", trim($url));
         $url = current($url);
 
@@ -73,10 +69,6 @@ class Uri
     // PATH must smaller or equal to segment URI
     public static function parseParamData(string $uri, string $path): array
     {
-        // echo "\nUri parse param =======\n";
-        // echo "uri => ",$uri,"\n";
-        // echo "uri => ",$path,"\n";
-
         $data = [];
         $uriArray = Uri::getSegment($uri);
         $pathArray = Uri::getSegment($path);
@@ -97,8 +89,6 @@ class Uri
                 }
             }
         }
-        // echo "data => ";
-        // var_dump($data);
 
         return $data;
     }
