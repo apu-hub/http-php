@@ -7,7 +7,7 @@ use App\Session;
 class Response
 {
     protected string $redirect_url = "";
-    protected Session $session;
+    public Session $session;
 
     function __construct()
     {
@@ -16,6 +16,7 @@ class Response
     }
     function send(string $message)
     {
+        header("Content-Type: text/plain");
         echo $message;
         exit();
     }
@@ -32,6 +33,8 @@ class Response
 
     function json(array $response)
     {
+        header("Content-Type: application/json");
+
         if (isset($response) && (!empty($response)))
             echo json_encode($response);
         else
@@ -47,17 +50,18 @@ class Response
         $server_data = [];
         // generate csrf
         $csrf_token = bin2hex(random_bytes(32));
-        $this->session->with('csrf_token', $csrf_token);
+        $this->session->set('csrf_token', $csrf_token);
         $server_data['csrf'] = "<input type='hidden' name='csrf_token' value='$csrf_token'>";
         $server_data['csrf_token'] = $csrf_token;
 
         extract(array_merge($data, $server_data));
         foreach ($templates as $key => $view_path) {
-            $temp = explode(".", $view_path);
+            // $temp = explode(".", $view_path);
+
             // .view.Gallery.php
-            $file_name = $temp[1] . ".view." . $temp[0] . ".php";
-            $file_path = join(DIRECTORY_SEPARATOR, [$feature_page, $temp[0], $file_name]);
-            // get absolute path
+            $file_name = str_replace('.', '/', $view_path) . ".view.php";
+            $file_path = join(DIRECTORY_SEPARATOR, [$feature_page, $file_name]);
+            // get absulute path
             // check is file exists
             if (!file_exists($file_path)) {
                 $message = "View File " . basename($file_path) . " Not Found";
@@ -74,6 +78,11 @@ class Response
         Utils::phpRedirect($this->redirect_url);
     }
 
+    public function goto(string $url)
+    {
+        Utils::phpRedirect($url);
+    }
+
     public function back()
     {
         return $this;
@@ -87,13 +96,7 @@ class Response
 
     public function with($key, $value = "")
     {
-        if (!is_array($key)) {
-            $this->session->with($key, $value);
-        } else {
-            foreach ($key as $index => $data) {
-                $this->session->with($index, $data);
-            }
-        }
+        $this->session->with($key, $value);
         Utils::phpRedirect($this->redirect_url);
     }
 

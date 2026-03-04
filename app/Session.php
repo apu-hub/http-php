@@ -63,13 +63,20 @@ class Session
         return $default;
     }
 
-    public function with(string $key, $value)
+    public function with(string|array $key, $value='')
     {
         // clean all
         unset($_SESSION[$this->prefix]);
 
-        // set new group
-        $_SESSION[$this->prefix][$key] = $value;
+        if (!is_array($key)) {
+            // set new group
+            $_SESSION[$this->prefix][$key] = $value;
+            return;
+        }
+
+        foreach ($key as $index => $data) {
+            $_SESSION[$this->prefix][$index] = $data;
+        }
     }
 
     public function set(string $key, $value)
